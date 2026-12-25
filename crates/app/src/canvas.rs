@@ -119,8 +119,10 @@ fn draw_bodies(p: &Painter, cam: &Camera, r: Rect, bodies: &[BodyData]) {
             continue;
         }
         let c = pos2(sx as f32, sy as f32);
-        p.circle_filled(c, rad as f32, BODY);
-        p.text(pos2((sx + rad + 6.0) as f32, sy as f32), Align2::LEFT_CENTER, format!("#{}", b.id), mono(11.0), TEXT_DIM);
+        // outline inside the edge, so the drawn radius stays the real one
+        let line = (rad as f32 / 3.0).min(2.0);
+        p.circle(c, rad as f32 - line / 2.0, BODY, Stroke::new(line, INK));
+        p.text(pos2((sx + rad + 6.0) as f32, sy as f32), Align2::LEFT_CENTER, format!("#{}", b.id), mono(11.0), INK);
     }
 }
 
@@ -170,12 +172,12 @@ fn hit_draft(cam: &Camera, r: Rect, d: &Draft, arrow_time: f64, p: Pos2) -> Opti
 
 fn draw_draft(p: &Painter, cam: &Camera, r: Rect, d: &Draft, show_arrow: bool, speed_unit: Unit, arrow_time: f64) {
     let DraftPoints { cx, cy, mut tx, mut ty, r: rad } = draft_points(cam, r, d, arrow_time);
-    let stroke = Stroke::new(1.5, ACCENT);
+    let stroke = Stroke::new(2.0, DRAFT);
 
     // ghost body
     if visible_circle(r, cx, cy, rad) && rad < 1e6 {
         let c = pos2(cx as f32, cy as f32);
-        p.circle_filled(c, rad as f32, ACCENT.gamma_multiply(0.2));
+        p.circle_filled(c, rad as f32, DRAFT.gamma_multiply(0.2));
         let n = 96;
         let ring: Vec<Pos2> = (0..=n)
             .map(|i| {
@@ -212,16 +214,16 @@ fn draw_draft(p: &Painter, cam: &Camera, r: Rect, d: &Draft, show_arrow: bool, s
                 at(tx - ux * head - uy * head * 0.5, ty - uy * head + ux * head * 0.5),
                 at(tx - ux * head + uy * head * 0.5, ty - uy * head - ux * head * 0.5),
             ],
-            ACCENT,
+            DRAFT,
             Stroke::NONE,
         ));
 
         let (lx, ly) = (tx + ux * 10.0 + 4.0, ty + uy * 10.0);
         let speed = to_precision(d.vx.hypot(d.vy) / speed_unit.factor, 4);
-        p.text(at(lx, ly), Align2::LEFT_CENTER, format!("{speed} {}", speed_unit.label), mono(11.0), ACCENT);
+        p.text(at(lx, ly), Align2::LEFT_CENTER, format!("{speed} {}", speed_unit.label), mono(11.0), DRAFT);
         // what the arrow's length stands for
         let label = format!("arrow = {}", format_duration(arrow_time));
-        p.text(at(lx, ly + 14.0), Align2::LEFT_CENTER, label, mono(11.0), ACCENT.gamma_multiply(0.6));
+        p.text(at(lx, ly + 14.0), Align2::LEFT_CENTER, label, mono(11.0), DRAFT.gamma_multiply(0.85));
     }
 
     // grab handle at the tip

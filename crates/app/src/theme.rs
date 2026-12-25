@@ -1,21 +1,27 @@
-use eframe::egui::{self, Color32, CornerRadius, FontId, Stroke};
+use std::sync::Arc;
+
+use eframe::egui::{self, Color32, CornerRadius, FontData, FontDefinitions, FontFamily, FontId, FontTweak, RichText, Stroke};
 
 // Same palette as the web app's tokens.css.
-pub const BG: Color32 = Color32::from_rgb(0x0b, 0x0d, 0x12);
-pub const GRID: Color32 = Color32::from_rgb(0x9f, 0xb3, 0xd1);
-pub const TEXT: Color32 = Color32::from_rgb(0xd6, 0xdd, 0xe8);
-pub const TEXT_DIM: Color32 = Color32::from_rgb(0x7d, 0x88, 0x99);
-pub const PANEL: Color32 = Color32::from_rgba_premultiplied(14, 17, 24, 217); // rgba(17, 20, 28, 0.85)
-pub const PANEL_SOLID: Color32 = Color32::from_rgb(0x16, 0x1a, 0x23);
-pub const INPUT: Color32 = Color32::from_rgba_premultiplied(10, 10, 10, 10); // rgba(255, 255, 255, 0.04)
-pub const BORDER: Color32 = Color32::from_rgba_premultiplied(20, 20, 20, 20); // rgba(255, 255, 255, 0.08)
-pub const ACCENT: Color32 = Color32::from_rgb(0x7a, 0xa2, 0xff);
-pub const ERROR: Color32 = Color32::from_rgb(0xff, 0x7a, 0x7a);
-pub const WARN: Color32 = Color32::from_rgb(0xf5, 0xb8, 0x5a);
-pub const BODY: Color32 = Color32::from_rgb(0xf2, 0xc2, 0x7b);
+pub const BG: Color32 = Color32::from_rgb(0xff, 0xfd, 0xf5);
+pub const SURFACE: Color32 = Color32::WHITE;
+pub const INK: Color32 = Color32::from_rgb(0x17, 0x17, 0x1c); // outlines, shadows, text
+pub const TEXT_DIM: Color32 = Color32::from_rgb(0x5c, 0x5c, 0x68);
+pub const HOVER: Color32 = Color32::from_rgb(0xf1, 0xee, 0xe2);
+pub const GRID: Color32 = Color32::from_rgb(0x6f, 0x6a, 0x58);
 
-pub const RADIUS: u8 = 10;
-pub const RADIUS_SM: u8 = 6;
+// each accent has one meaning
+pub const ACTION: Color32 = Color32::from_rgb(0xff, 0xd2, 0x3f); // main buttons and whatever is selected; always with ink text
+pub const BODY: Color32 = Color32::from_rgb(0x88, 0xd4, 0x98); // bodies in the simulation
+pub const DRAFT: Color32 = Color32::from_rgb(0x1f, 0x6f, 0xb2); // the body being set up
+
+pub const ERROR: Color32 = Color32::from_rgb(0xb3, 0x26, 0x1e);
+pub const WARN: Color32 = Color32::from_rgb(0x8a, 0x4b, 0x00);
+
+pub const LINE: Stroke = Stroke { width: 2.0, color: INK };
+pub const RADIUS: u8 = 14;
+pub const RADIUS_SM: u8 = 8;
+pub const PILL: u8 = 255;
 pub const EDGE: f32 = 16.0; // distance of floating UI from the window edge
 pub const PANEL_W: f32 = 264.0;
 
@@ -23,37 +29,50 @@ pub fn mono(size: f32) -> FontId {
     FontId::monospace(size)
 }
 
+// Bold text in the heading font.
+pub fn bold(text: &str, size: f32) -> RichText {
+    RichText::new(text).size(size).variation("wght", 700.0).color(INK)
+}
+
+// Space Grotesk for everything but numbers; egui's own fonts fill in missing glyphs.
+fn fonts() -> FontDefinitions {
+    let mut fonts = FontDefinitions::default();
+    let data = FontData::from_static(include_bytes!("../assets/SpaceGrotesk.ttf"))
+        .tweak(FontTweak { coords: egui::epaint::text::VariationCoords::new([("wght", 500.0)]), ..Default::default() });
+    fonts.font_data.insert("space-grotesk".to_owned(), Arc::new(data));
+    fonts.families.entry(FontFamily::Proportional).or_default().insert(0, "space-grotesk".to_owned());
+    fonts
+}
+
 pub fn apply(ctx: &egui::Context) {
-    ctx.set_visuals(egui::Visuals::dark());
+    ctx.set_fonts(fonts());
+    ctx.set_theme(egui::Theme::Light); // don't follow the system's dark mode
+    ctx.set_visuals(egui::Visuals::light());
     ctx.global_style_mut(|style| {
         style.spacing.item_spacing = egui::vec2(8.0, 8.0);
         style.spacing.button_padding = egui::vec2(8.0, 4.0);
-        style.spacing.interact_size.y = 22.0;
+        style.spacing.interact_size.y = 24.0;
 
         let v = &mut style.visuals;
         v.panel_fill = BG;
-        v.window_fill = PANEL_SOLID;
-        v.extreme_bg_color = INPUT;
-        v.override_text_color = Some(TEXT);
-        v.selection.bg_fill = ACCENT.linear_multiply(0.35);
-        v.selection.stroke = Stroke::new(1.0, ACCENT);
-        v.text_cursor.stroke = Stroke::new(1.5, ACCENT);
-        v.window_stroke = Stroke::new(1.0, BORDER);
+        v.window_fill = SURFACE;
+        v.extreme_bg_color = SURFACE;
+        v.override_text_color = Some(INK);
+        v.selection.bg_fill = ACTION;
+        v.selection.stroke = Stroke::new(1.0, INK);
+        v.text_cursor.stroke = Stroke::new(1.5, INK);
+        v.window_stroke = LINE;
         v.menu_corner_radius = CornerRadius::same(RADIUS_SM);
+        v.popup_shadow = egui::Shadow::NONE;
 
         for w in [&mut v.widgets.inactive, &mut v.widgets.hovered, &mut v.widgets.active, &mut v.widgets.open] {
             w.corner_radius = CornerRadius::same(4);
             w.bg_stroke = Stroke::NONE;
+            w.fg_stroke = Stroke::new(1.0, INK);
+            w.weak_bg_fill = HOVER;
+            w.bg_fill = HOVER;
         }
         v.widgets.inactive.weak_bg_fill = Color32::TRANSPARENT;
-        v.widgets.inactive.bg_fill = INPUT;
-        v.widgets.hovered.weak_bg_fill = BORDER;
-        v.widgets.hovered.bg_fill = BORDER;
-        v.widgets.active.weak_bg_fill = BORDER;
-        v.widgets.open.weak_bg_fill = BORDER;
-        v.widgets.inactive.fg_stroke = Stroke::new(1.0, TEXT_DIM);
-        v.widgets.hovered.fg_stroke = Stroke::new(1.0, TEXT);
-        v.widgets.active.fg_stroke = Stroke::new(1.0, TEXT);
-        v.widgets.noninteractive.fg_stroke = Stroke::new(1.0, TEXT);
+        v.widgets.noninteractive.fg_stroke = Stroke::new(1.0, INK);
     });
 }
