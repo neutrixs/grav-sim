@@ -1,5 +1,5 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   font: 14px/1.4 var(--sans);
   color: var(--text);
 }
@@ -10,4 +10,9 @@ body {
   height: 100%;
   overflow: hidden;
   background: var(--bg);
+}
+
+:focus-visible {
+  outline: 3px solid var(--draft);
+  outline-offset: 3px;
 }

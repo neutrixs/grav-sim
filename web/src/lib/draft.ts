@@ -96,7 +96,7 @@ export function drawDraft(
   ctx.save()
   ctx.strokeStyle = color
   ctx.fillStyle = color
-  ctx.lineWidth = 1.5
+  ctx.lineWidth = 2
 
   // ghost body
   ctx.beginPath()
@@ -132,7 +132,7 @@ export function drawDraft(
       const lx = tx + ux * 10 + 4, ly = ty + uy * 10
       ctx.fillText(`${formatSpeed(Math.hypot(d.vx, d.vy) / speedUnit.factor)} ${speedUnit.label}`, lx, ly)
       // what the arrow's length stands for
-      ctx.globalAlpha = 0.6
+      ctx.globalAlpha = 0.85
       ctx.fillText(`arrow = ${formatDuration(arrowTime)}`, lx, ly + 14)
       ctx.globalAlpha = 1
     }

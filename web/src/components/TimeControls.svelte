@@ -16,7 +16,13 @@
 <aside class="surface">
   <header>
     <button class="btn play" onclick={() => sim.toggle()} aria-label={sim.running ? 'Pause' : 'Play'}>
-      {sim.running ? '❚❚' : '▶'}
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        {#if sim.running}
+          <path d="M5 3v10M11 3v10" />
+        {:else}
+          <path d="M4.5 3v10l8-5z" />
+        {/if}
+      </svg>
     </button>
     <div class="status">
       <span class="clock">t = {formatClock(sim.time)}</span>
@@ -71,13 +77,24 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 8px;
+    padding: 12px 14px;
   }
   .play {
-    width: 32px;
-    height: 32px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
     padding: 0;
-    font-size: 12px;
+  }
+  .play svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   .status {
     display: flex;
@@ -85,10 +102,10 @@
     gap: 2px;
   }
   .clock {
-    font: 13px var(--mono);
+    font: 700 14px var(--mono);
   }
   .lag {
-    font: 11px var(--mono);
+    font: 700 11px var(--mono);
     color: var(--warn);
   }
 
@@ -97,7 +114,7 @@
     flex-direction: column;
     gap: 8px;
     padding: 14px;
-    border-top: 1px solid var(--border);
+    border-top: var(--line);
   }
   section .section-title {
     margin-bottom: 2px;
@@ -108,34 +125,38 @@
     align-items: center;
     justify-content: space-between;
     margin-top: 4px;
-    font-size: 11px;
-    color: var(--text-dim);
+    font-size: 12px;
+    font-weight: 600;
   }
 
   /* Step mode toggle */
   .segmented {
     display: flex;
-    padding: 2px;
-    background: var(--input);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
+    border: var(--line);
+    border-radius: 999px;
+    overflow: hidden;
   }
   .segmented button {
-    padding: 3px 10px;
+    height: 26px;
+    padding: 0 11px;
     font: inherit;
     font-size: 11px;
-    color: var(--text-dim);
+    color: var(--text);
     background: none;
     border: none;
-    border-radius: 4px;
     cursor: pointer;
   }
+  .segmented button + button {
+    border-left: var(--line);
+  }
+  .segmented button:focus-visible {
+    outline-offset: -3px; /* the pill clips anything outside it */
+  }
   .segmented button:hover {
-    color: var(--text);
+    background: var(--hover);
   }
   .segmented button.active {
-    color: var(--bg);
-    background: var(--accent);
+    background: var(--action);
   }
 
   .readout {

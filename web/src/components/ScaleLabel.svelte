@@ -15,8 +15,11 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    padding: 6px 10px;
     font: 12px/1 var(--mono);
-    color: var(--text-dim);
+    background: var(--surface);
+    border: var(--line);
+    border-radius: 999px;
     pointer-events: none;
     user-select: none;
   }
@@ -24,6 +27,7 @@
   .tick {
     width: 10px;
     height: 10px;
-    border: 1px solid var(--text-dim);
+    box-sizing: border-box;
+    border: var(--line);
   }
 </style>

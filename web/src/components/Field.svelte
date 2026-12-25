@@ -71,7 +71,7 @@
           <option value={u.label}>{u.label}</option>
         {/each}
       </select>
-      <span class="caret">▾</span>
+      <svg class="caret" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 2.5 4 5.5 7 2.5" /></svg>
     </span>
   {:else if fixedUnit}
     <span class="tag">{fixedUnit}</span>
@@ -83,16 +83,17 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    height: 30px;
+    height: 32px;
     padding: 0 6px 0 8px;
     box-sizing: border-box;
-    background: var(--input);
-    border: 1px solid var(--border);
+    background: var(--surface);
+    border: var(--line);
     border-radius: var(--radius-sm);
     cursor: text;
   }
-  .field:focus-within {
-    border-color: var(--accent);
+  .field:has(input:focus) {
+    outline: 3px solid var(--draft);
+    outline-offset: 1px;
   }
 
   .tag {
@@ -124,36 +125,39 @@
     align-items: center;
   }
   select {
-    padding: 2px 12px 2px 2px;
+    height: 24px;
+    padding: 2px 13px 2px 3px;
     font: 11px var(--mono);
     color: var(--text-dim);
     background: none;
     border: none;
     border-radius: 4px;
-    outline: none;
     appearance: none;
     cursor: pointer;
+  }
+  select:focus-visible {
+    outline-offset: 0;
   }
   select:hover,
   select:focus-visible {
     color: var(--text);
-    background: var(--border);
+    background: var(--hover);
   }
   /* The open option list is drawn by the browser: give it the panel's colours
-     instead of inheriting the dim tag colour on a light default background. */
-  select {
-    color-scheme: dark;
-  }
+     instead of inheriting the dim tag colour. */
   option {
     color: var(--text);
-    background: var(--panel-solid);
+    background: var(--surface);
   }
 
   .caret {
     position: absolute;
     right: 2px;
-    font-size: 8px;
-    color: var(--text-dim);
+    width: 8px;
+    height: 8px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
     pointer-events: none;
   }
 </style>

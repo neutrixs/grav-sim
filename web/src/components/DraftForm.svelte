@@ -65,7 +65,7 @@
   .hint {
     margin: -4px 0 12px;
     font-size: 12px;
-    color: var(--accent);
+    color: var(--draft);
   }
 
   fieldset {
@@ -77,8 +77,8 @@
   legend {
     padding: 0;
     margin-bottom: 6px;
-    font-size: 11px;
-    color: var(--text-dim);
+    font-size: 12px;
+    font-weight: 600;
   }
 
   .grid {
@@ -95,8 +95,9 @@
   }
 
   .error {
-    margin: 8px 0 0;
+    margin: 12px 0 0;
     font-size: 12px;
+    font-weight: 600;
     color: var(--error);
   }
 </style>

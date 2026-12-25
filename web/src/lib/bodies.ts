@@ -46,7 +46,7 @@ export function drawBodies(
   h: number,
   bodies: BodyData[],
   fill: string,
-  label: string,
+  ink: string,
 ) {
   ctx.font = '11px ui-monospace, monospace'
   ctx.textBaseline = 'middle'
@@ -60,7 +60,14 @@ export function drawBodies(
     ctx.arc(sx, sy, r, 0, Math.PI * 2)
     ctx.fill()
 
-    ctx.fillStyle = label
+    // outline inside the edge, so the drawn radius stays the real one
+    ctx.strokeStyle = ink
+    ctx.lineWidth = Math.min(2, r / 3)
+    ctx.beginPath()
+    ctx.arc(sx, sy, r - ctx.lineWidth / 2, 0, Math.PI * 2)
+    ctx.stroke()
+
+    ctx.fillStyle = ink
     ctx.fillText(`#${b.id}`, sx + r + 6, sy)
   }
 }

@@ -44,7 +44,7 @@
 <style>
   .count {
     margin-left: 4px;
-    color: var(--text);
+    color: var(--text-dim);
   }
   .empty {
     margin: 0;
@@ -64,7 +64,7 @@
   }
   .grid-toggle input {
     margin: 0;
-    accent-color: var(--accent);
+    accent-color: var(--ink);
     cursor: pointer;
   }
 
@@ -76,7 +76,7 @@
     table-layout: fixed;
   }
   col.id {
-    width: 36px;
+    width: 44px;
   }
   th,
   td {
@@ -97,6 +97,7 @@
   }
   td {
     padding: 2px 0;
+    height: 24px;
   }
   th:first-child,
   td:first-child {
@@ -106,23 +107,31 @@
 
   /* The id doubles as the follow toggle */
   .follow {
-    padding: 0 4px;
+    min-width: 28px;
+    height: 24px;
+    padding: 0 6px;
     font: inherit;
+    font-weight: 700;
     color: inherit;
     background: none;
     border: none;
-    border-radius: 4px;
+    border-radius: 999px;
     cursor: pointer;
+  }
+  .follow:focus-visible {
+    outline-offset: -3px; /* the cell clips anything outside it */
   }
   .follow:hover {
     color: var(--text);
-    background: var(--border);
+    background: var(--hover);
   }
   .followed td {
-    color: var(--accent);
+    font-weight: 700;
   }
   .followed .follow {
-    color: var(--bg);
-    background: var(--accent);
+    color: var(--ink);
+    background: var(--action);
+    border: var(--line);
+    padding: 0 4px;
   }
 </style>

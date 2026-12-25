@@ -42,8 +42,8 @@
     const colors = {
       grid: color('--grid'),
       body: color('--body'),
-      label: color('--text-dim'),
-      draft: color('--accent'),
+      ink: color('--ink'),
+      draft: color('--draft'),
       bg: color('--bg'),
     }
 
@@ -67,7 +67,7 @@
       const { w, h } = size
       ctx.clearRect(0, 0, w, h)
       drawGrid(ctx, cam, w, h, colors.grid, ...origin)
-      drawBodies(ctx, cam, w, h, sim.bodies, colors.body, colors.label)
+      drawBodies(ctx, cam, w, h, sim.bodies, colors.body, colors.ink)
       if (drafts.draft) drawDraft(ctx, cam, w, h, drafts.draft, drafts.mode !== 'placing', colors.draft, colors.bg, unitOf('velocity'), sim.speed)
       view.gridLabel = formatLength(gridStep(cam.scale) * 10)
 

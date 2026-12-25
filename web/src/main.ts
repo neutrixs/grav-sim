@@ -1,4 +1,6 @@
 import { mount } from 'svelte'
+import '@fontsource-variable/space-grotesk'
+import '@fontsource-variable/inter'
 import './styles/tokens.css'
 import './styles/base.css'
 import './styles/ui.css'

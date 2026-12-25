@@ -40,7 +40,7 @@
 
   <div class="refs">
     {#each refs as ref (ref.label)}
-      <button type="button" class:active={value === ref.factor} onclick={() => pick(ref)}>{ref.label}</button>
+      <button type="button" class:active={value === ref.factor} aria-pressed={value === ref.factor} onclick={() => pick(ref)}>{ref.label}</button>
     {/each}
   </div>
 
@@ -63,23 +63,22 @@
     gap: 4px;
   }
   .refs button {
-    padding: 3px 0;
+    height: 26px;
+    padding: 0;
     font: inherit;
     font-size: 11px;
-    color: var(--text-dim);
-    background: var(--input);
-    border: 1px solid var(--border);
-    border-radius: 4px;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--surface);
+    border: var(--line);
+    border-radius: 999px;
     cursor: pointer;
   }
   .refs button:hover {
-    color: var(--text);
-    border-color: var(--accent);
+    background: var(--hover);
   }
   .refs button.active {
-    color: var(--bg);
-    background: var(--accent);
-    border-color: var(--accent);
+    background: var(--action);
   }
 
   .near {

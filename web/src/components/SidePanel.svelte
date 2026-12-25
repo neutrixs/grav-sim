@@ -35,7 +35,7 @@
     padding: 14px;
   }
   section + section {
-    border-top: 1px solid var(--border);
+    border-top: var(--line);
   }
 
   .list {
